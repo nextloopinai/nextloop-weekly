@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NextLoop GTM 周报 · 2026-W51</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:wght@700;800;900&family=Source+Serif+4:wght@400;600&family=Libre+Franklin:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#efe6d2,#1e1c19);--ink:light-dark(#1a1712,#d8d2c4);--ink2:light-dark(#3b352b,#b2ab9c);--mute:light-dark(#6e6556,#8b8578);--hair:light-dark(#cfc3a8,#3a3731);--accent:light-dark(#2c5d82,#8fb8d8);--hot:light-dark(#a8231b,#ff7a6e);--chip:light-dark(#e2d6bb,#2d2a25);--hotbg:light-dark(#f3dad6,rgba(255,122,110,.16));--accbg:light-dark(#d9e6ef,rgba(143,184,216,.16));
+--head:"Playfair Display","Noto Serif SC","Songti SC",Georgia,serif;--cjk:"Noto Serif SC","Songti SC",Georgia,serif;--body:"Source Serif 4","Noto Serif SC",Georgia,serif;--sans:"Libre Franklin","PingFang SC","Noto Sans SC",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-lang=zh] .en,:root[data-lang=en] .zh{display:none!important}
+:root[data-lang=en]{--cjk:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.sheet{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+.kick{font:800 11px/1.3 var(--sans);letter-spacing:.06em;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<style>
+.util{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0 8px;border-bottom:1px solid var(--hair)}
+.brand{font:800 14px var(--sans);letter-spacing:.04em}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{font:700 12.5px var(--sans);padding:8px 14px;min-height:36px;border:0;border-right:1px solid var(--hair);background:none;color:var(--ink2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.mast{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:20px;align-items:center;padding:18px 0 14px}
+.ear{border:1px solid var(--hair);padding:10px 12px;font-family:var(--sans);line-height:1.35}
+.ear b{display:block;font:800 30px/1.1 var(--head);margin:3px 0;font-variant-numeric:tabular-nums}
+.ear small{font-size:11px;color:var(--ink2)}
+.ear.r{text-align:right}
+.title{text-align:center}
+.title h1{margin:0;font:900 clamp(34px,6.4vw,66px)/1.05 var(--cjk);letter-spacing:.03em}
+.title p{margin:14px 0 0;font:500 15px var(--cjk);color:var(--ink2)}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:7px 0;font:700 12px var(--sans)}
+.nav{position:sticky;top:0;z-index:5;background:var(--ink);display:flex;gap:0;overflow-x:auto;margin-top:10px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--hair)}
+.nav a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:9px 14px;min-height:56px;color:var(--paper);border-right:1px solid color-mix(in srgb,var(--paper) 25%,transparent);font:700 13.5px/1.2 var(--sans);white-space:nowrap;transition:background .15s,color .15s}
+.nav a:last-child{border-right:0}
+.nav a b{display:block;font:900 18px/1 var(--head);color:var(--hotnav)}
+.nav a:hover,.nav a:focus-visible{background:color-mix(in srgb,var(--paper) 14%,var(--ink));outline:none}
+.nav a.on{background:var(--paper);color:var(--ink)}
+.nav a.on b{color:var(--hot)}
+:root{--hotnav:light-dark(#ff9a8f,#a8231b)}
+.sub{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:800 13px var(--sans);padding:9px 16px;min-height:40px;background:var(--hot);color:#fff;border:2px solid var(--hot);cursor:pointer;text-decoration:none;white-space:nowrap}
+.sub:hover,.sub:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--paper);outline:none}
+.sub.ghost{background:none;color:var(--hot)}
+.sub.big{font-size:15px;padding:13px 24px;min-height:50px}
+.subcard{margin-top:14px;padding:14px 16px;border:2px solid var(--hot);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.subcard p{margin:0;font:600 15px/1.5 var(--cjk)}
+.band{margin-top:34px;background:var(--ink);color:var(--paper);padding:26px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.band h3{margin:0 0 6px;font:900 clamp(22px,3vw,30px)/1.2 var(--cjk)}
+.band p{margin:0;color:color-mix(in srgb,var(--paper) 78%,transparent);font-size:15px}
+.band .sub{border-color:var(--hotnav);background:var(--hotnav);color:var(--ink)}
+.band .sub:hover{background:var(--paper);border-color:var(--paper)}
+.subend{margin-top:44px;border-top:3px double var(--ink);padding:34px 16px 10px;text-align:center}
+.subend h2{margin:0 0 16px;font:900 clamp(28px,4.4vw,44px)/1.1 var(--cjk)}
+.subend p{margin:0 auto 18px;max-width:620px;color:var(--ink2)}
+.subend ul{list-style:none;padding:0;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:700 13.5px var(--sans)}
+.subend li::before{content:"✓ ";color:var(--hot)}
+.subend small{display:block;margin-top:10px;font:600 12px var(--sans);color:var(--mute)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:9;box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:700px){.band{grid-template-columns:1fr}.fab{left:16px;right:16px}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:600px){.nav a{padding:8px 11px;min-height:50px;font-size:12.5px}.nav a b{font-size:16px}}
+@media(max-width:760px){.mast{grid-template-columns:1fr 1fr}.title{grid-column:1/-1;order:-1}}
+</style>
+<div class="util">
+  <span class="brand">NextLoop</span>
+  <div class="tools">
+  <a class="sub js-sub" href="#subscribe"><span class="zh">免费订阅</span><span class="en">Subscribe free</span></a>
+  
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" id="lzh" aria-pressed="true">中文</button><button type="button" id="len" aria-pressed="false">EN</button>
+  </div>
+  </div>
+</div>
+<header class="mast">
+  <div class="ear"><span class="kick zh">本周精选</span><span class="kick en">THIS WEEK</span><b id="nItems">33</b><small class="zh">条 · 覆盖 8 个版面</small><small class="en">stories · 8 sections</small></div>
+  <div class="title">
+    <h1><span class="zh">NextLoop GTM 周报</span><span class="en">NextLoop GTM Weekly</span></h1>
+    <p class="zh">销售、营销与增长圈一周要闻 — 多源聚合、AI 研判、背景速递</p>
+    <p class="en">The week in sales, marketing and growth — aggregated, AI-ranked, with context</p>
+  </div>
+  <div class="ear r"><span class="kick zh">本期</span><span class="kick en">ISSUE</span><b>W51</b><small class="zh">2026年12月14日–20日</small><small class="en">Dec 14–20, 2026</small></div>
+</header>
+<div class="dateline">
+  <span class="zh">第 I 卷 · 第 1 期 · 2026 年第 51 周</span><span class="en">Vol. I · No. 1 · Week 51, 2026</span>
+  <span class="zh">覆盖：2026年12月14日（周一）— 12月20日（周日）</span><span class="en">Coverage: Mon Dec 14 — Sun Dec 20, 2026</span>
+  <span class="zh">编排于 12月20日 PT</span><span class="en">Compiled Dec 20 PT</span>
+</div>
+<nav class="nav" aria-label="Sections">
+  <a href="#a1"><b>A1</b><span class="zh">头版</span><span class="en">Front Page</span></a>
+  <a href="#a2"><b>A2</b><span class="zh">平台与产品</span><span class="en">Platforms &amp; Products</span></a>
+  <a href="#a3"><b>A3</b><span class="zh">融资并购</span><span class="en">Funding &amp; M&amp;A</span></a>
+  <a href="#a4"><b>A4</b><span class="zh">市场与数据</span><span class="en">Markets &amp; Data</span></a>
+  <a href="#a5"><b>A5</b><span class="zh">访谈播客</span><span class="en">Interviews &amp; Podcasts</span></a>
+  <a href="#a6"><b>A6</b><span class="zh">X / LinkedIn 热议</span><span class="en">X / LinkedIn Buzz</span></a>
+  <a href="#a7"><b>A7</b><span class="zh">大会活动</span><span class="en">Events</span></a>
+  <a href="#a8"><b>A8</b><span class="zh">全量检索</span><span class="en">Full Index</span></a>
+</nav>
+
+<style>
+.sec{padding-top:26px}
+.sechead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:16px}
+.sechead h2{margin:0;font:900 26px/1.1 var(--cjk)}
+.sechead .kick{margin-left:auto}
+.front{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px}
+.edit{border-right:1px solid var(--hair);padding-right:28px}
+.edit h3{font:900 clamp(30px,4.2vw,46px)/1.08 var(--cjk);margin:6px 0 14px}
+.edit .dek{font:600 18px/1.55 var(--cjk);color:var(--ink2);margin:0 0 14px}
+.edit p{margin:0 0 12px}
+.edit .body p:first-child::first-letter{float:left;font:900 58px/.9 var(--cjk);margin:6px 8px 0 0}
+.takes{margin:16px 0 0;padding:14px 16px;border:1px solid var(--ink);background:var(--chip)}
+.takes h4{margin:0 0 8px;font:800 13px var(--sans)}
+.takes ol{margin:0;padding-left:20px}
+.takes li{margin-bottom:6px}
+@media(max-width:860px){.front{grid-template-columns:1fr}.edit{border-right:0;padding-right:0;border-bottom:1px solid var(--hair);padding-bottom:20px}}
+</style>
+<section class="sec" id="a1">
+  <div class="sechead"><h2><span class="zh">A1 头版</span><span class="en">A1 Front Page</span></h2><span class="kick zh">本周社论 · 头条</span><span class="kick en">EDITORIAL · TOP STORIES</span></div>
+  <div class="front">
+    <article class="edit">
+      <div class="zh">
+        <span class="kick">社论</span>
+        <h3>平台亲自下场，GTM 工具进入“被收编”的一周</h3>
+        <p class="dek">OpenAI 把营销工作流搬进 ChatGPT，Salesforce 与 HubSpot 抢先占位“AI 可见度”和“AI 能否买你”，而单点工具开始裁员、股价探底。</p>
+        <div class="body">
+          <p>这一周最清楚的信号来自 12 月 18 日：OpenAI 推出 ChatGPT for Marketing，用一个营销插件加上近 50 个合作工具，把调研、策划、设计、投放和复盘串进同一个对话框。一个月前它刚发布 ChatGPT for Sales。对 GTM 团队来说，这意味着“工作发生在哪里”正在从各家 SaaS 的界面迁往通用 AI 助手，厂商卖的越来越像是插件和数据接口。</p>
+          <p>老牌平台的回应很快。HubSpot 上线免费的 Agent Grader，派 AI 代理去“试买”你的官网并打分——前 25 名的网站里有 20 家没给代理留出可预约的会议时间；Salesforce 则把 AI 搜索可见度工具 Palmata 塞进 Marketing Cloud 并单独售卖。两家都在押注同一件事：下一批买家里，有相当一部分是代理。</p>
+          <p>压力落在中间层。AEO 工具 AirOps 裁员转向，ZoomInfo 股价在 12 月 18 日创下 52 周新低；与之相对，资本继续向“整合者”和“代理基础设施”集中——Fullcast 拿 3400 万美元继续并购收入软件，Cyera 以 200 亿美元估值融资 10 亿并换上新的 GTM 总裁。预算侧，Exit Five 的早期调查显示，线下活动和 AEO 是 2027 年新增预算的首选，但 Gartner 调查中只有三成 CMO 认为 AI 回报达标。</p>
+        </div>
+        <div class="takes">
+          <h4>给 GTM 负责人的三点行动</h4>
+          <ol>
+            <li>用 HubSpot Agent Grader 之类的工具跑一遍官网：表单、验证码、可预约时间是否对 AI 代理友好。</li>
+            <li>盘点工具栈里哪些能力已被 ChatGPT / Slack / CRM 原生覆盖，2027 续约前先做“去重”。</li>
+            <li>AEO 预算要配测量口径：Similarweb 与 Gartner 的数据都提示，投入热、回报验证冷。</li>
+          </ol>
+        </div>
+        <div class="subcard"><p>每周一早上，把这份周报直接送进你的邮箱。</p><a class="sub js-sub" href="#subscribe">免费订阅 →</a></div>
+      </div>
+      <div class="en">
+        <span class="kick">EDITORIAL</span>
+        <h3>The platforms step in, and GTM point tools start getting absorbed</h3>
+        <p class="dek">OpenAI moved marketing workflows into ChatGPT, Salesforce and HubSpot raced to own "AI visibility" and "can an AI buy from you", while point tools cut staff and hit new stock lows.</p>
+        <div class="body">
+          <p>The clearest signal came on December 18, when OpenAI launched ChatGPT for Marketing: one marketing plugin plus nearly 50 partner tools that tie research, planning, design, launch and reporting into a single chat. ChatGPT for Sales shipped only a month earlier. For GTM teams, the place where work happens is moving from each SaaS vendor's interface to a general AI assistant, and vendors increasingly sell plugins and data access.</p>
+          <p>The incumbents answered fast. HubSpot launched a free Agent Grader that sends an AI agent to "shop" your website and scores it; 20 of the 25 top-scoring sites showed the agent no open meeting times. Salesforce put Palmata, its AI-search visibility tracker, into Marketing Cloud and also sells it standalone. Both are betting on the same thing: a real share of the next wave of buyers will be agents.</p>
+          <p>The squeeze is in the middle. AEO vendor AirOps cut staff and refocused, and ZoomInfo stock hit a 52-week low on December 18. Capital kept flowing to consolidators and agent infrastructure: Fullcast raised $34M to keep buying revenue software, and Cyera raised $1B at a $20B valuation and named a new GTM president. On budgets, early Exit Five results put in-person events and AEO at the top of 2027 new spend, yet Gartner found only 30% of CMOs say AI returns met expectations.</p>
+        </div>
+        <div class="takes">
+          <h4>Three moves for GTM leaders</h4>
+          <ol>
+            <li>Run your website through a tool like HubSpot's Agent Grader: check whether forms, CAPTCHAs and booking slots work for AI agents.</li>
+            <li>List which parts of your stack ChatGPT, Slack or your CRM now cover natively, and cut overlap before 2027 renewals.</li>
+            <li>Pair AEO budget with a way to measure it: Similarweb and Gartner data both show spending running ahead of proven returns.</li>
+          </ol>
+        </div>
+        <div class="subcard"><p>Get this briefing in your inbox every Monday morning.</p><a class="sub js-sub" href="#subscribe">Subscribe free →</a></div>
+      </div>
+    </article>
+    <div id="frontTop"></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 26px}
+.it{border-top:1px solid var(--hair);padding:14px 0 16px}
+.src{display:flex;align-items:center;gap:8px;font:700 11.5px var(--sans);color:var(--mute)}
+.sc{margin-left:auto;font:800 12px var(--sans);padding:2px 7px;background:var(--accbg);color:var(--accent);font-variant-numeric:tabular-nums}
+.sc.hot{background:var(--hotbg);color:var(--hot)}
+.it h3{margin:6px 0 6px;font:800 19.5px/1.32 var(--cjk)}
+.it.lead h3{font-size:25px}
+.it p{margin:0 0 8px;color:var(--ink2)}
+.bg{font-size:15px;border-left:3px solid var(--hair);padding-left:10px}
+.bg b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font:600 11.5px var(--sans);color:var(--accent);margin:6px 0}
+.links{display:flex;gap:14px;font:800 12px var(--sans)}
+.links a{border-bottom:1px solid var(--ink);padding:6px 0}
+.links a:hover{color:var(--accent);border-color:var(--accent)}
+</style>
+
+<section class="sec" id="a2">
+  <div class="sechead"><h2><span class="zh">A2 平台与产品</span><span class="en">A2 Platforms &amp; Products</span></h2><span class="kick zh">新品 · 平台动作</span><span class="kick en">LAUNCHES · PLATFORM MOVES</span></div>
+  <div class="grid" data-sec="a2"></div>
+</section>
+<section class="sec" id="a3">
+  <div class="sechead"><h2><span class="zh">A3 融资与并购</span><span class="en">A3 Funding &amp; M&amp;A</span></h2><span class="kick zh">资本流向</span><span class="kick en">WHERE THE MONEY WENT</span></div>
+  <div class="grid" data-sec="a3"></div>
+</section>
+<section class="sec" id="a4">
+  <div class="sechead"><h2><span class="zh">A4 市场与数据</span><span class="en">A4 Markets &amp; Data</span></h2><span class="kick zh">股价 · 调研 · 基准</span><span class="kick en">STOCKS · SURVEYS · BENCHMARKS</span></div>
+  <div class="grid" data-sec="a4"></div>
+</section>
+<div class="band">
+  <div><h3><span class="zh">每周一，一份读得完的 GTM 周报</span><span class="en">One GTM briefing a week, short enough to finish</span></h3>
+  <p class="zh">本周主线、三条头条、快讯和本周可以做的事，每条都附来源。免费，随时退订。</p><p class="en">The week's big story, three top stories, quick hits and moves to make, each with its source. Free, unsubscribe anytime.</p></div>
+  <a class="sub big js-sub" href="#subscribe"><span class="zh">免费订阅</span><span class="en">Subscribe free</span></a>
+</div>
+<section class="sec" id="a5">
+  <div class="sechead"><h2><span class="zh">A5 访谈与播客</span><span class="en">A5 Interviews &amp; Podcasts</span></h2><span class="kick zh">SaaStr · 20VC · 高管对谈</span><span class="kick en">SAASTR · 20VC · EXEC TALKS</span></div>
+  <div class="grid" data-sec="a5"></div>
+</section>
+<section class="sec" id="a6">
+  <div class="sechead"><h2><span class="zh">A6 X / LinkedIn 热议</span><span class="en">A6 X / LinkedIn Buzz</span></h2><span class="kick zh">社交信号</span><span class="kick en">SOCIAL SIGNALS</span></div>
+  <p class="kick zh" style="font-weight:600;margin:-6px 0 8px">注：X 与 LinkedIn 的互动数据无法直接抓取，本版收录的是本周由社交帖首发、并被行业媒体跟进报道的话题，不展示热度数字。</p>
+  <p class="kick en" style="font-weight:600;margin:-6px 0 8px">Note: engagement data from X and LinkedIn can't be pulled directly. This section covers topics that started as social posts this week and were then picked up by trade media; no engagement counts are shown.</p>
+  <div class="grid" data-sec="a6"></div>
+</section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.ev h3{font:800 15px var(--sans);margin:0 0 8px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.intro{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.row time{font:800 13px var(--sans);color:var(--hot)}
+.row b{font-family:var(--cjk)}
+.row p{margin:2px 0 0;font-size:14.5px;color:var(--ink2)}
+.row a{color:var(--accent)}
+.wire{counter-reset:w;list-style:none;margin:0;padding:0}
+.wire li{counter-increment:w;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.wire li::before{content:counter(w);font:900 22px/1 var(--head);color:var(--hot)}
+.wire a{font:700 15.5px/1.4 var(--cjk)}
+.wire small{display:block;font:600 11.5px var(--sans);color:var(--mute);margin-top:2px}
+@media(max-width:760px){.ev{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="a7">
+  <div class="sechead"><h2><span class="zh">A7 大会、活动与电讯</span><span class="en">A7 Events &amp; Wire</span></h2><span class="kick zh">日程 · 全球电讯</span><span class="kick en">CALENDAR · NEWSWIRE</span></div>
+  <div class="ev">
+    <div>
+      <h3><span class="zh">大会与活动</span><span class="en">Conferences &amp; Events</span></h3>
+      <p class="intro zh">12 月 14–20 日处于年末淡季，未见大型 GTM 大会；以下为近期回顾与 2027 年初值得排期的活动。</p>
+      <p class="intro en">Dec 14–20 fell in the year-end lull with no major GTM conference. Below: recent recaps and early-2027 events worth booking.</p>
+      <div class="row"><time>12/01–02</time><div><b class="zh">SaaStr AI London（回顾）</b><b class="en">SaaStr AI London (recap)</b><p class="zh">欧洲创始人密度最高的 B2B + AI 大会，本周 SaaStr 播客与博客仍在陆续释出现场内容。</p><p class="en">Europe's most founder-dense B2B + AI event; SaaStr is still releasing session content on its podcast and blog.</p></div></div>
+      <div class="row"><time>12/09</time><div><b class="zh">Clarify Horizons · 西雅图（回顾）</b><b class="en">Clarify Horizons · Seattle (recap)</b><p><span class="zh">面向创始人和 GTM 负责人的免费一日会，主题是“统一上下文”作为下一代 GTM 的底座。</span><span class="en">A free one-day event for founders and GTM leaders on "universal context" as the base of next-gen GTM.</span> <a href="https://www.clarify.ai/horizons">↗</a></p></div></div>
+      <div class="row"><time>12/09</time><div><b class="zh">Winning by Design：The 3X Seller（回顾）</b><b class="en">Winning by Design: The 3X Seller (recap)</b><p><span class="zh">Jacco van der Kooij 线上讲解 AI 如何移动销售流程中的瓶颈。</span><span class="en">Jacco van der Kooij on how AI moves the constraint in the sales process.</span> <a href="https://winningbydesign.com/events/">↗</a></p></div></div>
+      <div class="row"><time>01/20–21</time><div><b class="zh">GTM Alliance：AI for GTM Festival / Momentum SF</b><b class="en">GTM Alliance: AI for GTM Festival / Momentum SF</b><p><span class="zh">旧金山，产品营销、RevOps、销售赋能与 CS 多个社区同场。</span><span class="en">San Francisco; product marketing, RevOps, enablement and CS communities under one roof.</span> <a href="https://vendelux.com/app/event/momentum-san-francisco-2027/02d44dac-cb6e-4caa-b30c-a142b5e6da68">↗</a></p></div></div>
+      <div class="row"><time>02/24–25</time><div><b class="zh">AI for Marketers Summit · 拉斯维加斯</b><b class="en">AI for Marketers Summit · Las Vegas</b><p><span class="zh">SaaStr 列入 2027 年值得赞助的 B2B 活动清单。</span><span class="en">On SaaStr's list of B2B events worth sponsoring in 2027.</span> <a href="https://www.saastr.com/the-best-ai-b2b-events-to-sponsor-in-2027-where-the-buyers-are/">↗</a></p></div></div>
+      <div class="row"><time>2027</time><div><b class="zh">Outreach Unleash 2027 · 洛杉矶</b><b class="en">Outreach Unleash 2027 · Los Angeles</b><p class="zh">Outreach 已开放 VIP 报名，同时把官网叙事改为“证明 AI ROI”。</p><p class="en">VIP registration is open; Outreach also reframed its homepage around proving AI ROI.</p></div></div>
+      <div class="row"><time class="zh">1 月初</time><time class="en">Early Jan</time><div><b class="zh">Exit Five《2027 B2B 营销现状》完整版</b><b class="en">Exit Five: 2027 State of B2B Marketing (full report)</b><p class="zh">问卷 12 月 31 日截止，完整报告预计 1 月初发布（早期结果见 A4）。</p><p class="en">The survey closes Dec 31; the full report is due in early January (early results in A4).</p></div></div>
+    </div>
+    <div>
+      <h3><span class="zh">全球电讯 · 其他值得一看</span><span class="en">Newswire · Also Worth a Look</span></h3>
+      <ol class="wire" id="wire"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.idx-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.idx-ctl input,.idx-ctl select{font:16px var(--sans);padding:9px 11px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px}
+.idx-ctl input{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{font:700 12px var(--sans);padding:8px 11px;border:1px solid var(--hair);background:none;color:var(--ink2);cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font:800 11.5px var(--sans);text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px}
+td{border-bottom:1px solid var(--hair);padding:8px 6px;vertical-align:top}
+td.n{font:800 13px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{font-family:var(--cjk);font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font:700 11px var(--sans)}}
+footer{margin-top:40px;border-top:3px double var(--ink);padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:600 12px var(--sans);color:var(--mute)}
+</style>
+<section class="sec" id="a8">
+  <div class="sechead"><h2><span class="zh">A8 全量检索</span><span class="en">A8 Full Index</span></h2><span class="kick" id="idxCount"></span></div>
+  <div class="idx-ctl">
+    <input id="q" type="search" placeholder="搜索公司、关键词或标签" aria-label="Search">
+    <select id="sort" aria-label="Sort"><option value="s">按 AI 评分</option><option value="d">按发布时间</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <table class="stack"><thead id="thead"></thead><tbody id="idx"></tbody></table>
+</section>
+
+<section class="subend" id="subscribe">
+  <h2><span class="zh">订阅 NextLoop GTM 周报</span><span class="en">Subscribe to NextLoop GTM Weekly</span></h2>
+  <p class="zh">NextLoop 是一个面向销售、营销、RevOps 和客户成功的 GTM 社区。订阅后，每周一早上你会收到这份周报，以及社区的原创文章和活动邀请。</p>
+  <p class="en">NextLoop is a GTM community for sales, marketing, RevOps and customer success. Subscribers get this briefing every Monday, plus our original articles and event invites.</p>
+  <ul class="zh"><li>每周一封，读完约 4 分钟</li><li>中英双语</li><li>每条新闻都附来源</li><li>免费，随时退订</li></ul>
+  <ul class="en"><li>One email a week, about 4 minutes</li><li>English and Chinese</li><li>Every story sourced</li><li>Free, unsubscribe anytime</li></ul>
+  <a class="sub big" id="subMain" href="#subscribe"><span class="zh">免费订阅</span><span class="en">Subscribe free</span></a>
+  <small id="subNote"><span class="zh">订阅链接待配置</span><span class="en">Subscribe link coming soon</span></small>
+</section>
+
+<footer>
+  <span><span class="zh">NextLoop GTM 周报 · 2026-W51 · 12月14日–20日</span><span class="en">NextLoop GTM Weekly · 2026-W51 · Dec 14–20</span></span>
+  <span class="zh">由 AI 汇编：评分为编辑判断（相关性 × 影响力 × 新颖度），非客观指标；数字均来自所附原文，公司自报数据已标注。</span>
+  <span class="en">Compiled with AI. Scores are editorial judgment (relevance × impact × novelty), not an objective metric. Figures come from the linked sources; company-reported numbers are flagged.</span>
+  <a href="#a1"><span class="zh">A1 头版 ▲</span><span class="en">A1 Front Page ▲</span></a>
+</footer>
+</div>
+
+<a class="sub fab js-sub" id="fab" href="#subscribe"><span class="zh">免费订阅周报</span><span class="en">Subscribe free</span></a>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const SEC={zh:{a2:"平台与产品",a3:"融资并购",a4:"市场与数据",a5:"访谈播客",a6:"X/LinkedIn",all:"全部"},en:{a2:"Platforms",a3:"Funding & M&A",a4:"Markets & Data",a5:"Interviews",a6:"X/LinkedIn",all:"All"}};
+const UI={zh:{bg:"「背景」",orig:"原文 ↗",more:"延伸 ↗",score:"评分",date:"日期",title:"标题",sec:"版面",src:"来源",show:(a,b)=>`显示 ${a} / ${b} 条`,ph:"搜索公司、关键词或标签，如 HubSpot、AEO、融资",bys:"按 AI 评分",byd:"按发布时间",day:d=>`12月${+d.slice(3)}日`,doc:"NextLoop GTM 周报 · 2026-W51"},
+en:{bg:"Context: ",orig:"Source ↗",more:"More ↗",score:"Score",date:"Date",title:"Headline",sec:"Section",src:"Source",show:(a,b)=>`Showing ${a} of ${b}`,ph:"Search companies, keywords or tags, e.g. HubSpot, AEO, funding",bys:"By AI score",byd:"By date",day:d=>`Dec ${+d.slice(3)}`,doc:"NextLoop GTM Weekly · 2026-W51"}};
+const D=[
+{s:"a2",sc:9.2,d:"12-18",src:"OpenAI 官方博客",se:"OpenAI blog",
+t:"OpenAI 发布 ChatGPT for Marketing，近 50 个营销工具接入同一工作区",te:"OpenAI launches ChatGPT for Marketing, bringing nearly 50 marketing tools into one workspace",
+p:"新的 Marketing 插件先学习团队的品牌规范、调研材料和历史活动，再按活动阶段调用合作工具：在 ChatGPT 里起草 HubSpot、ActiveCampaign、Salesforce Marketing Cloud 的邮件，用 Adobe CJA、Supermetrics 复盘渠道效果。",pe:"The new Marketing plugin first learns a team's brand guidelines, research and past campaigns, then calls partner tools by campaign stage: drafting emails for HubSpot, ActiveCampaign or Salesforce Marketing Cloud inside ChatGPT, and reviewing channel results with Adobe CJA and Supermetrics.",
+bg:"距 ChatGPT for Sales 上线仅一个月，OpenAI 正在把销售和营销两大 GTM 部门的入口都收进 ChatGPT。Adweek 报道合作方包括 Adobe、Canva、Figma、Notion、Shopify、Hightouch 等。",bge:"It comes a month after ChatGPT for Sales: OpenAI is pulling both sales and marketing into ChatGPT. Adweek reports partners include Adobe, Canva, Figma, Notion, Shopify and Hightouch.",
+tg:["OpenAI","营销AI","平台化"],tge:["OpenAI","MarketingAI","Platforms"],u:"https://openai.com/index/market-beyond-your-means",u2:"https://www.adweek.com/media/with-chatgpt-for-marketing-openai-makes-a-direct-play-for-the-marketing-department/"},
+{s:"a2",sc:8.6,d:"12-16",src:"Business of GTM",
+t:"HubSpot 推出 Agent Grader：派 AI 代理“试买”你的官网并打百分制",te:"HubSpot launches Agent Grader, which sends an AI agent to shop your website and scores it out of 100",
+p:"代理先问 ChatGPT 和 Gemini 要推荐，再读网站、和网站聊天、填写演示或注册表单，按可转化（35）、可读性（30）、可发现（25）、可对话（10）四项打分并给出修复清单。",pe:"The agent asks ChatGPT and Gemini for recommendations, reads the site, talks to its chat and fills in demo or signup forms, then scores Convertability (35), Legibility (30), Findability (25) and Chatability (10) with a ranked list of fixes.",
+bg:"得分最高的 25 个网站中，有 20 个没让代理看到任何可预约的会议时间；18 个没有公开代理端点。HubSpot 自家官网 12 月 17 日得 83 分。",bge:"Of the 25 top-scoring sites, 20 showed the agent no open meeting times and 18 publish no agent endpoint. HubSpot's own site scored 83 on December 17.",
+tg:["HubSpot","AgentReadiness","官网转化"],tge:["HubSpot","AgentReadiness","WebConversion"],u:"https://businessofgtm.com/articles/hubspot-agent-grader-website-score"},
+{s:"a2",sc:7.9,d:"12-16",src:"Business of GTM",
+t:"Salesforce 把 AI 搜索可见度工具 Palmata 并入 Marketing Cloud，并可单独购买",te:"Salesforce adds AI-search tracker Palmata to Marketing Cloud and sells it standalone",
+p:"Palmata 随 Contentful 收购而来；同批上线的还有 Listen Labs 客户调研、Piper 访客资格判定和 Campaign Agent，另有 15 个面向 ChatGPT 的 Marketing Cloud 技能进入 beta。",pe:"Palmata came with the Contentful acquisition. The same release brought Listen Labs customer research, Piper visitor qualification and Campaign Agent, plus 15 Marketing Cloud skills for ChatGPT in beta.",
+bg:"Salesforce 内部数据称 AI 引荐流量转化率是自然搜索的 2.2 倍（公司自报）。AEO 赛道已挤满 HubSpot AEO、Adobe（收购 Semrush）、Profound、Peec AI 等。",bge:"Salesforce says AI-referred traffic converts at 2.2x organic search (company figure). The AEO field is crowded: HubSpot AEO, Adobe (via Semrush), Profound, Peec AI and more.",
+tg:["Salesforce","AEO","MarketingCloud"],tge:["Salesforce","AEO","MarketingCloud"],u:"https://businessofgtm.com/articles/salesforce-palmata-marketing-cloud-aeo"},
+{s:"a2",sc:7.4,d:"12-15",src:"Business of GTM",
+t:"Lightfield 上线“主动型”CRM 助手：不用问，它先提醒销售",te:"Lightfield's proactive CRM assistant messages reps before they ask",
+p:"助手持续监听邮件、会议、Slack 和短信里的交易变化，对照团队销售流程、配额与 SLA，每天早晚各推一份简报，其间每人每天最多提醒 5 个账户；可通过 iMessage、SMS、Telegram 或 Slack 交互。",pe:"It watches email, meetings, Slack and text for deal changes, checks them against the team's sales process, quotas and SLAs, and sends a morning brief and evening recap, with at most five account alerts per rep per day in between. Reps reach it via iMessage, SMS, Telegram or Slack.",
+bg:"目前为 beta，仅 Growth 与 Enterprise 计划可申请；尚未公布效果数据。Lightfield 此前完成 4700 万美元 A 轮。",bge:"In beta for Growth and Enterprise plans by request; no results published yet. Lightfield previously raised a $47M Series A.",
+tg:["AI原生CRM","销售助手"],tge:["AINativeCRM","SalesAssistant"],u:"https://businessofgtm.com/articles/lightfield-proactive-crm-assistant"},
+{s:"a2",sc:7.3,d:"12-17",src:"Business of GTM",
+t:"Salesforce 在 Slack 里用代理 36 个工时让销售掌握 11 款收购产品",te:"Salesforce readied sellers for 11 acquired products in 36 working hours with agents in Slack",
+p:"三项 AI 服务由一人在两个月内搭建；参与的销售中 30% 以上在 24 小时内完成首次相关客户对话，后来升至 40%；12 支培训视频在签字后约 30 分钟渲染完成。",pe:"Three AI services were built by one person over two months. More than 30% of engaged sellers had a first customer conversation within 24 hours, later 40%; all 12 training videos rendered about 30 minutes after sign-off.",
+bg:"注意口径：百分比只覆盖使用了工具的销售，Salesforce 也尚未追踪这些对话是否转为商机。",bge:"Caveat: the percentages cover only sellers who used the tool, and Salesforce hasn't tracked whether those conversations became deals.",
+tg:["销售赋能","Slack","Salesforce"],tge:["Enablement","Slack","Salesforce"],u:"https://businessofgtm.com/articles/salesforce-slack-agents-seller-readiness"},
+{s:"a2",sc:6.6,d:"12-18",src:"Business of GTM",w:1,
+t:"Intercom 旗下 Fin 发布从零训练的 Apex 3 模型，确认解决率提升 12.3%",te:"Fin's Apex 3, trained from scratch, lifts confirmed resolutions 12.3%",
+p:"客服代理厂商开始自研底座模型，以解决率而非对话量来证明价值。",pe:"Support-agent vendors are training their own base models and proving value with resolution rates, not conversation volume.",
+tg:["客服AI","Fin"],tge:["SupportAI","Fin"],u:"https://businessofgtm.com/articles/fin-apex-3-from-scratch-model"},
+{s:"a2",sc:6.5,d:"12-15",src:"Industry Lens",w:1,
+t:"Instantly 发布 Deliverability Agent 2.0，冷邮件送达率交给代理托管",te:"Instantly ships Deliverability Agent 2.0, handing cold-email deliverability to an agent",
+p:"代理自动检查 DNS、黑名单、预热分数与退信率，外呼工具继续向“代理化”转型。",pe:"The agent checks DNS, blocklists, warmup scores and bounce rates; outbound tools keep turning into agents.",
+tg:["外呼","邮件送达"],tge:["Outbound","Deliverability"],u:"https://instantly.ai/ai-agents/deliverability-agent"},
+{s:"a2",sc:6.7,d:"12-15",src:"Business of GTM",w:1,
+t:"Google 把 Gemini 的代打电话与结账代理放进免费标签页",te:"Google moves Gemini's calling and checkout agent into a free tab",
+p:"代理会主动致电商家询价、自报 AI 身份，并用 Google Pay 结账——面向 SMB 的“AI 买家”已到门口。",pe:"The agent phones businesses for quotes, says it's an AI, and checks out with Google Pay. AI buyers have arrived at SMBs' doors.",
+tg:["Google","代理商务"],tge:["Google","AgenticCommerce"],u:"https://businessofgtm.com/articles/google-gemini-agent-tab-calling-checkout"},
+
+{s:"a3",sc:8.4,d:"12-16",src:"SecurityWeek",
+t:"Cyera 以 200 亿美元估值融资 10 亿美元，十个月内第二次更换 GTM 总裁",te:"Cyera raises $1B at $20B and names its second GTM president in 10 months",
+p:"Cyberstarts 领投 H 轮，Accel、Blackstone、Coatue、Sequoia、Temasek 等跟投，估值较 6 月的 120 亿美元上调约 67%。同时任命前 AuditBoard、AppDynamics CRO Tom Schmit 为总裁，负责扩张全球 GTM 组织。",pe:"Cyberstarts led the Series H with Accel, Blackstone, Coatue, Sequoia, Temasek and others; the valuation is up about 67% from $12B in June. Former AuditBoard and AppDynamics CRO Tom Schmit becomes president to scale the global GTM org.",
+bg:"今年 2 月刚任命 Brandon Sweeney 为总裁。超高速增长公司的 GTM 一号位“换挡”频率，本身就是值得关注的信号。",bge:"Brandon Sweeney was named president only in February. How often hypergrowth companies swap their top GTM leader is a signal in itself.",
+tg:["融资","代理安全","GTM领导力"],tge:["Funding","AgentSecurity","GTMLeadership"],u:"https://securityweek.com/1-billion-funding-round-lifts-cyera-valuation-to-20-billion",u2:"https://businessofgtm.com/articles/cyera-20b-valuation-sales-president"},
+{s:"a3",sc:7.8,d:"12-15",src:"PR Newswire / Yahoo",
+t:"Fullcast 融资 3400 万美元，继续收购收入运营软件",te:"Fullcast raises $34M to keep buying revenue software companies",
+p:"这家面向 CRO 的 AI 原生 GTM 平台在收购 Zilliant 后再获融资，资金用于四条产品线研发并扩大并购管线；Business of GTM 报道由 EPIC Ventures 领投。",pe:"The AI-native GTM platform for CROs raised again after acquiring Zilliant, funding R&D across four product lines and a larger M&A pipeline. Business of GTM reports EPIC Ventures led.",
+bg:"据报道，完成七笔交易后，Fullcast 与 Zilliant 合并营收仍不足 1 亿美元——“买下碎片化工具再整合”的打法正在 RevOps 领域加速。",bge:"After seven deals, combined revenue with Zilliant is reportedly under $100M. The buy-and-integrate playbook is speeding up in RevOps.",
+tg:["融资","RevOps","整合"],tge:["Funding","RevOps","Consolidation"],u:"https://finance.yahoo.com/technology/ai/articles/fullcast-raises-34m-accelerate-ai-214500808.html",u2:"https://businessofgtm.com/articles/fullcast-34m-raise-acquisitions"},
+{s:"a3",sc:7.2,d:"12-17",src:"Business of GTM",
+t:"team.blue 控股 AI 搜索监测工具 OtterlyAI；后者从未融资且高度盈利",te:"team.blue takes a majority stake in AI-search tracker OtterlyAI, which never raised VC and is highly profitable",
+p:"OtterlyAI 今年营收增长六倍，用户超 4 万；据其 CRM，Claude 与 ChatGPT 合计带来约 35% 的新客收入，其中 Claude 是第一大新客来源。",pe:"OtterlyAI's revenue grew sixfold this year to 40,000+ users. Per its CRM, Claude and ChatGPT bring about 35% of new-customer revenue, with Claude the top source of new customers.",
+bg:"欧洲托管巨头 team.blue 将把它推给旗下 560 万个活跃网站——AEO 正从独立品类变成主机与建站平台的标配功能。",bge:"European hosting group team.blue will offer it across 5.6M active websites. AEO is turning from a standalone category into a standard feature of hosting and site builders.",
+tg:["并购","AEO","LLM获客"],tge:["M&A","AEO","LLMAcquisition"],u:"https://businessofgtm.com/articles/team-blue-otterlyai-majority-stake"},
+{s:"a3",sc:6.9,d:"12-16",src:"Business of GTM",
+t:"Copley 获 500 万美元种子轮，用代理为每个 ABM 目标账户生成 36 条广告",te:"Copley raises a $5M seed for an ABM agent that writes 36 ads per target account",
+p:"Flybridge 领投；ABM 代理按 3 个角色 × 9 个创意，为 LinkedIn、Meta 和 X 起量。CEO Lou Orfanos 曾任职 HubSpot 与 Toast。",pe:"Flybridge led. The ABM agent builds 3 personas × 9 concepts per account for LinkedIn, Meta and X. CEO Lou Orfanos previously worked at HubSpot and Toast.",
+bg:"公司自报客户平均点击率高 84%、单次点击成本低 32%；自身营收与客户数未披露。",bge:"Company-reported averages: 84% higher CTR and 32% lower CPC. Its own revenue and customer count aren't disclosed.",
+tg:["种子轮","ABM","广告代理"],tge:["Seed","ABM","AdAgents"],u:"https://businessofgtm.com/articles/copley-seed-b2b-ad-agents"},
+{s:"a3",sc:6.8,d:"12-15",src:"Business of GTM",w:1,
+t:"All Purpose 获 NEA 领投 1.8 亿美元，据报估值 10 亿美元、尚无收入",te:"All Purpose raises $180M led by NEA, reportedly at $1B with no revenue yet",
+p:"做“AI 代理团队”的公司 8 月才成立，资本对代理赛道的定价仍在狂热区间。",pe:"The AI-agent-teams startup was founded in August; pricing for agent companies is still running hot.",
+tg:["融资","AI代理"],tge:["Funding","AIAgents"],u:"https://businessofgtm.com/articles/all-purpose-180m-ai-agent-teams"},
+{s:"a3",sc:7.0,d:"12-16",src:"Business of GTM",w:1,
+t:"Ramp 以 780 亿美元估值融资 30 亿美元，40% 新客从银行账户产品切入",te:"Ramp raises $3B at $78B as 40% of new customers start with banking",
+p:"Coatue 领投，预计年底年化收入超 25 亿美元；“新产品当获客入口”的 GTM 打法值得 B2B 参考。",pe:"Coatue led; Ramp expects $2.5B+ annualized revenue by year-end. Using a new product as the acquisition entry point is a playbook worth studying.",
+tg:["融资","PLG","Fintech"],tge:["Funding","PLG","Fintech"],u:"https://businessofgtm.com/articles/ramp-78-billion-valuation-coatue-round"},
+
+{s:"a4",sc:8.3,d:"12-18",src:"CNBC / TipRanks",
+t:"ZoomInfo（股票代码 GTM）股价创 52 周新低，两家券商下调目标价",te:"ZoomInfo (ticker GTM) hits a 52-week low as two brokers cut targets",
+p:"12 月 18 日盘中低见 2.14 美元；Canaccord 于 14 日将目标价从 5 美元降至 3 美元，Mizuho 于 16 日从 3 美元降至 2.5 美元。",pe:"Shares touched $2.14 on December 18. Canaccord cut its target from $5 to $3 on the 14th, and Mizuho from $3 to $2.50 on the 16th.",
+bg:"Q3 净收入留存率降至 88%，软件行业客户占比已从 45% 降到约 30%。公司押注 GTM One 与按用量计费，并于 12 月 10 日收购 AI 邮件公司 Lavender。",bge:"Q3 net revenue retention fell to 88%, and the software vertical shrank from 45% to about 30% of the business. ZoomInfo is betting on GTM One and usage pricing, and bought AI email company Lavender on December 10.",
+tg:["ZoomInfo","B2B数据","资本市场"],tge:["ZoomInfo","B2BData","Markets"],u:"https://www.cnbc.com/quotes/GTM",u2:"https://www.roic.ai/quote/GTM/transcripts/2026-year/3-quarter"},
+{s:"a4",sc:7.7,d:"12-16",src:"Business of GTM",
+t:"Exit Five 早期调查：75% 营销人面临更高期望，只有 34% 预算上涨",te:"Exit Five early results: 75% of B2B marketers face higher expectations, 34% get more budget",
+p:"近 500 名受访者中，56% 把线下活动列为 2027 年新增预算首选，53% 认为活动是 2026 年最常被归功的管道来源；35% 计划投入 AEO，但只有 13% 认为它对 2026 年结果有贡献。",pe:"Of nearly 500 respondents, 56% pick in-person events as the top use of new 2027 budget and 53% name events as the channel most credited for 2026 pipeline. 35% plan to fund AEO, but only 13% credit it for 2026 results.",
+bg:"在 233 名负责人中，63% 表示 AI 改变了团队工作方式但没改变人头，22% 已裁撤或空置岗位。完整报告 1 月初发布。",bge:"Among 233 leaders, 63% say AI changed how the team works but not headcount; 22% have cut roles or left them open. Full report due in early January.",
+tg:["B2B营销","预算","活动营销"],tge:["B2BMarketing","Budgets","Events"],u:"https://businessofgtm.com/articles/exit-five-b2b-marketing-budgets-2027"},
+{s:"a4",sc:7.6,d:"12-15",src:"Business of GTM",
+t:"Gartner：只有 30% 的 CMO 认为 AI 回报达到预期",te:"Gartner: only 30% of CMOs say AI returns met expectations",
+p:"调查 408 名营销高管：平均在探索约 7 项 AI 能力，但高绩效组完整落地 1.4 项，其余仅 0.6 项；差距最大的是规划、客户数据整合与动态分群。",pe:"Across 408 marketing leaders, CMOs explore about 7 AI capabilities on average, but high performers fully implement 1.4 versus 0.6 for the rest. The widest gaps: planning, customer data aggregation and dynamic segments.",
+bg:"另一项 Gartner 高管调查中，91% 预计两年内 AI 将承担至少 25% 的 CMO 职责——期望与落地之间的落差仍在扩大。",bge:"In a separate Gartner survey, 91% of executives expect AI to handle at least 25% of CMO duties within two years. The gap between expectation and delivery keeps widening.",
+tg:["Gartner","CMO","AIROI"],tge:["Gartner","CMO","AIROI"],u:"https://businessofgtm.com/articles/gartner-cmos-ai-returns-expectations"},
+{s:"a4",sc:8.2,d:"12-17",src:"Business of GTM",
+t:"AEO 工具 AirOps 裁员并转向 AI 搜索测量与托管投放",te:"AEO vendor AirOps cuts staff and pivots to AI-search measurement and managed ad spend",
+p:"CEO Alex Halliday 在 LinkedIn 宣布重组，未披露人数。Ramp 数据显示其企业客户采用率从 6 月的 23% 降至 11 月的 16%，首购客户占比由 7 月 19% 跌至 6%。",pe:"CEO Alex Halliday announced the restructuring on LinkedIn without a headcount. Ramp data shows enterprise adoption fell from 23% in June to 16% in November, and first-time buyers from 19% in July to 6%.",
+bg:"Halliday 直言很多营销技术“用几个月就被弃用”，自家部分产品也在其中。AEO 份额领先者 Profound 9 月以 18 亿美元估值融资。",bge:"Halliday said much martech gets used for a few months and then abandoned, including some of AirOps's own products. AEO leader Profound raised at $1.8B in September.",
+tg:["AEO","裁员","Martech"],tge:["AEO","Layoffs","Martech"],u:"https://businessofgtm.com/articles/airops-staff-cuts-ai-search-measurement"},
+{s:"a4",sc:7.5,d:"12-15",src:"Business of GTM",
+t:"Similarweb：ChatGPT 广告主次月留存仅 51%，美国周活跃广告主停滞 11 周",te:"Similarweb: just 51% of ChatGPT advertisers return next month; US weekly advertisers flat for 11 weeks",
+p:"累计广告主到 12 月 5 日近 18.7 万，但美国周活跃数一直卡在 1.18 万–1.3 万，点击率较 7 月底高点下滑约 60%。",pe:"Cumulative advertisers reached nearly 187,000 by December 5, but US weekly actives have held between 11,800 and 13,000, and click rate is down about 60% from its late-July peak.",
+bg:"Adthena 对 30 个企业品牌的追踪中，52% 难以收回投放成本，26% 持平或优于 Google。新渠道值得测，但别急着搬预算。",bge:"In Adthena's tracking of 30 enterprise brands, 52% struggled to recover spend and 26% matched or beat Google. Worth testing, not yet worth moving budget.",
+tg:["ChatGPTAds","付费获客"],tge:["ChatGPTAds","PaidAcquisition"],u:"https://businessofgtm.com/articles/chatgpt-advertisers-retention-similarweb"},
+{s:"a4",sc:7.1,d:"12-14",src:"Business of GTM",w:1,
+t:"零点击搜索之争：SparkToro 称 68%，Datos 桌面端只有 22%",te:"Zero-click search: SparkToro says 68%, Datos says 22% on desktop",
+p:"两家使用的面板、设备与定义都不同；做 SEO/AEO 预算时，先弄清你引用的是哪种口径。",pe:"The two use different panels, devices and definitions. Before budgeting SEO/AEO, know which number you're quoting.",
+tg:["SEO","零点击"],tge:["SEO","ZeroClick"],u:"https://businessofgtm.com/articles/sparktoro-datos-zero-click-rates"},
+
+{s:"a5",sc:8.1,d:"12-19",src:"SaaStr",
+t:"Google Cloud 总裁兼 CRO Matt Renner：一支 1.6 万人的销售组织，三年人头不增",te:"Google Cloud CRO Matt Renner on running a 16,000-person sales org with flat headcount for three years",
+p:"访谈涉及季度规划节奏、“过 / 不过”式技术培训，以及要求销售必须亲自使用自家产品。",pe:"Topics include quarterly planning, pass/fail technical training, and requiring reps to use what they sell.",
+bg:"在“同样人头、更快增长”成为 2027 年主旋律的背景下，这是少见的超大型 GTM 组织一手打法。",bge:"With \"same headcount, faster growth\" the theme heading into 2027, this is a rare first-hand playbook from a very large GTM org.",
+tg:["CRO访谈","销售组织","GoogleCloud"],tge:["CROInterview","SalesOrg","GoogleCloud"],u:"https://www.saastr.com/google-clouds-cro-on-running-a-16000-person-sales-org-with-flat-headcount-for-3-years-quarterly-planning-pass-fail-technical-training-and-reps-who-must-use-what-they-sell/"},
+{s:"a5",sc:7.8,d:"12-18",src:"SaaStr",
+t:"SaaStr 的 AI 营收副总裁“10K”给 500 款 B2B 应用打分，只愿直接买 43 款",te:"SaaStr's AI VP of Revenue \"10K\" graded 500 B2B apps and would buy just 43 outright",
+p:"8.6% 的通过率里，同时满足初创、成长期和大企业需求的只有 9 款——一份“AI 买家视角”的采购清单。",pe:"Of that 8.6%, only nine fit startup, scaleup and enterprise needs at once: a buying list from an AI buyer's point of view.",
+tg:["AI买家","SaaStr"],tge:["AIBuyer","SaaStr"],u:"https://www.saastr.com/i-graded-500-apps-id-buy-just-43-outright/"},
+{s:"a5",sc:7.6,d:"12-20",src:"SaaStr",
+t:"Jason Lemkin：你 2027 年最大的对手，可能是客户自己的代理",te:"Jason Lemkin: your biggest 2027 competitor may be your customer's own agent",
+p:"他举例：半年前买的一款不错的 AI 代理，如今使用量只剩当初的一成，客户正在用自建代理替换外购工具。",pe:"His example: a good AI agent SaaStr bought six months ago now gets about 10% of its former use, as customers replace bought tools with agents they build.",
+tg:["Lemkin","AI代理","留存"],tge:["Lemkin","AIAgents","Retention"],u:"https://www.saastr.com/"},
+{s:"a5",sc:7.4,d:"12-16",src:"SaaStr",
+t:"“年合同该死了”：Lemkin 主张 2027 年默认按月计费",te:"\"It's time for the annual contract to die\": Lemkin argues for monthly by default in 2027",
+p:"理由包括结束续约拉锯，以及当买家是 AI 代理时，按月更便于接入和试用。",pe:"Reasons include ending renewal fights and making onboarding easier when the buyer is an AI agent.",
+tg:["定价","合同","Lemkin"],tge:["Pricing","Contracts","Lemkin"],u:"https://www.saastr.com/its-time-for-the-annual-contract-to-die-its-the-age-of-agents/"},
+{s:"a5",sc:7.0,d:"12-17",src:"20VC × SaaStr",
+t:"20VC × SaaStr 周谈：平台封锁代理、大额融资潮，以及“不投以人为中心的软件”",te:"20VC × SaaStr: platforms locking out agents, mega-rounds, and why not to back human-centric software",
+p:"Harry Stebbings、Jason Lemkin、Rory O'Driscoll 讨论平台开始限制第三方代理、Adobe 核心业务零增长指引等。",pe:"Harry Stebbings, Jason Lemkin and Rory O'Driscoll on platforms restricting third-party agents, Adobe guiding its core business to zero growth, and more.",
+tg:["播客","20VC","投资"],tge:["Podcast","20VC","Investing"],u:"https://www.saastr.com/20vc-x-saastr-meta-locks-out-instinct-openai-misses-by-42-and-why-i-wont-invest-in-human-centric-software-in-2027/"},
+{s:"a5",sc:6.9,d:"12-15",src:"SaaStr",
+t:"“SaaS 也许死了，但 B2B 软件正火”",te:"\"SaaS may be dead. But B2B software is on fire.\"",
+p:"Lemkin 回顾年初 B2B 软件股大跌，认为整个行业的真实需求仍在走强，分化而非消亡。",pe:"Lemkin looks back at the early-2026 software selloff and argues real demand is still rising: divergence, not death.",
+tg:["SaaS","市场情绪"],tge:["SaaS","Sentiment"],u:"https://www.saastr.com/saas-may-be-dead-but-b2b-software-is-on-fire/"},
+
+{s:"a6",sc:8.0,d:"12-19",src:"X · Business of GTM",
+t:"Doomers AI 公开 X 发布会打法：1500 粉丝账号 24 小时拿到 4030 万浏览、15 万候补注册",te:"Doomers AI's X launch playbook: 40.3M views and 150K waitlist signups in 24 hours from a 1,500-follower account",
+p:"六步法：一句可验证的主张、90 天预热创始人账号、按中位浏览量而非粉丝数选创作者、发布当天把创始人帖与两波创作者帖压进 24 小时窗口、48–72 小时逐个复盘。",pe:"Six steps: one checkable claim, a 90-day warm-up of the founder's account, creators picked by median views rather than followers, the founder post and two creator waves packed into 24 hours, and per-creator reporting at 48–72 hours.",
+bg:"Doomers 自称年底年化收入 5500 万美元，单次发布 20 万美元起，月做 20 场（公司自报，未经核实）。“X 发布会”已成 AI 初创的标准获客动作。",bge:"Doomers says it ends 2026 at a $55M run rate, with launches from $200K and about 20 a month (company figures, unverified). The X launch has become a standard AI-startup acquisition move.",
+tg:["X","发布会","创作者营销"],tge:["X","Launches","CreatorMarketing"],u:"https://businessofgtm.com/playbooks/doomers-ai-x-launch-playbook",u2:"https://businessofgtm.com/articles/doomers-ai-run-rate-creator-launches"},
+{s:"a6",sc:7.8,d:"12-17",src:"LinkedIn · Alex Halliday",
+t:"AirOps CEO 的 LinkedIn 长帖：“很多 Martech 用几个月就被弃用”",te:"AirOps CEO on LinkedIn: much martech gets used for a few months, then abandoned",
+p:"罕见的创始人自我剖析——承认自家部分产品也属于“用完即弃”，引发营销圈关于工具疲劳与 AEO 泡沫的讨论。",pe:"A rare founder self-critique, admitting some of AirOps's own products fell into that group. It sparked debate about tool fatigue and an AEO bubble.",
+tg:["LinkedIn","Martech","创始人"],tge:["LinkedIn","Martech","Founders"],u:"https://businessofgtm.com/articles/airops-staff-cuts-ai-search-measurement"},
+{s:"a6",sc:7.0,d:"12-17",src:"Business of GTM",
+t:"Meta 内部 Claude Code 使用量腰斩后，开始给员工设 AI token 月度预算",te:"Meta sets monthly AI token budgets for staff after its Claude Code users fell by half",
+p:"五类岗位自 1 月起按月分配额度；据报微软也将内部 Claude 支出削减三分之一以上——“AI 用量治理”成为新话题。",pe:"Staff in five job tracks get monthly allowances from January; Microsoft reportedly cut internal Claude spending by over a third. AI usage governance is the new topic.",
+tg:["AI成本","Meta"],tge:["AICost","Meta"],u:"https://businessofgtm.com/articles/meta-ai-token-budgets-claude-code"},
+{s:"a6",sc:6.8,d:"12-15",src:"X · Henri Liriani",
+t:"Lightfield 联合创始人在社交平台预告“会主动找你的 CRM”",te:"Lightfield's co-founder teases a CRM that comes to you",
+p:"12 月 10 日先在社交平台发布，12 月 15 日正式公告；“CRM 应该主动推送而非等人录入”的说法获得销售圈共鸣。",pe:"Posted on social on December 10 ahead of the December 15 release; the idea that a CRM should push updates instead of waiting for data entry struck a chord with sellers.",
+tg:["CRM","产品发布"],tge:["CRM","Launch"],u:"https://businessofgtm.com/articles/lightfield-proactive-crm-assistant"}
+];
+const extraWire=[
+{t:"Pocket 年化收入破 2 亿美元，ElevenLabs 扩展到 200 款录音设备",te:"Pocket passes a $200M run rate as ElevenLabs expands to 200 recorders",u:"https://businessofgtm.com/articles/pocket-200m-run-rate-elevenlabs",d:"12-17"},
+{t:"Oracle 把基础设施与 Fusion 应用合并到一份通用额度承诺",te:"Oracle puts infrastructure and Fusion apps on one universal credit commitment",u:"https://businessofgtm.com/articles/oracle-universal-credits-fusion-oci",d:"12-17"},
+{t:"Freebuff 拿 1330 万美元 A 轮：免费 AI 编程，广告占收入 92%",te:"Freebuff raises $13.3M for free AI coding, with ads at 92% of revenue",u:"https://businessofgtm.com/articles/freebuff-ad-funded-coding-agent",d:"12-16"}
+];
+let L="zh";
+try{if(localStorage.getItem("nl-lang")==="en")L="en"}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const g=(x,k)=>L==="en"?(x[k+"e"]??x[k]):x[k];
+const card=(x,lead)=>{const T=UI[L],bg=g(x,"bg");return `<article class="it${lead?" lead":""}"><div class="src">${esc(g(x,"src"))} · ${T.day(x.d)}<span class="sc${x.sc>=8?" hot":""}">${x.sc.toFixed(1)}</span></div><h3><a href="${esc(x.u)}">${esc(g(x,"t"))}</a></h3><p>${esc(g(x,"p"))}</p>${bg?`<p class="bg"><b>${T.bg}</b>${esc(bg)}</p>`:""}<div class="tags">${g(x,"tg").map(t=>"#"+esc(t)).join(" ")}</div><div class="links"><a href="${esc(x.u)}">${T.orig}</a>${x.u2?`<a href="${esc(x.u2)}">${T.more}</a>`:""}</div></article>`};
+const main=D.filter(x=>!x.w);
+const top=[...main].sort((a,b)=>b.sc-a.sc).slice(0,3);
+let f="all";
+const secs=["all","a2","a3","a4","a5","a6"];
+const chips=document.getElementById("chips");
+const drawIdx=()=>{
+  const T=UI[L],S=SEC[L];
+  chips.innerHTML=secs.map(k=>`<button type="button" data-k="${k}" aria-pressed="${f===k}">${S[k]} ${k==="all"?D.length:D.filter(x=>x.s===k).length}</button>`).join("");
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const so=document.getElementById("sort").value;
+  const hay=x=>[x.t,x.te,x.p,x.pe,x.bg,x.bge,x.src,...x.tg,...x.tge].join(" ").toLowerCase();
+  const r=D.filter(x=>(f==="all"||x.s===f)&&(!q||hay(x).includes(q))).sort((a,b)=>so==="s"?b.sc-a.sc:b.d.localeCompare(a.d));
+  document.getElementById("idx").innerHTML=r.map(x=>`<tr><td class="n">${x.sc.toFixed(1)}</td><td class="n">${x.d.replace("-","/")}</td><td><a href="${esc(x.u)}">${esc(g(x,"t"))}</a></td><td>${S[x.s]}</td><td>${esc(g(x,"src"))}</td></tr>`).join("");
+  document.getElementById("idxCount").textContent=T.show(r.length,D.length);
+};
+const render=()=>{
+  const T=UI[L],root=document.documentElement;
+  root.dataset.lang=L;root.lang=L==="en"?"en":"zh-CN";document.title=T.doc;
+  document.getElementById("lzh").setAttribute("aria-pressed",L==="zh");
+  document.getElementById("len").setAttribute("aria-pressed",L==="en");
+  document.getElementById("frontTop").innerHTML=top.map((x,i)=>card(x,i===0)).join("");
+  document.querySelectorAll(".grid[data-sec]").forEach(el=>{el.innerHTML=main.filter(x=>x.s===el.dataset.sec&&!top.includes(x)).sort((a,b)=>b.sc-a.sc).map(x=>card(x)).join("")});
+  document.getElementById("wire").innerHTML=[...D.filter(x=>x.w).map(x=>({t:g(x,"t"),u:x.u,m:`${x.d.replace("-","/")} · ${g(x,"src")} · ${T.score} ${x.sc}`})),...extraWire.map(x=>({t:L==="en"?x.te:x.t,u:x.u,m:`${x.d.replace("-","/")} · Business of GTM`}))].map(x=>`<li><div><a href="${esc(x.u)}">${esc(x.t)}</a><small>${esc(x.m)}</small></div></li>`).join("");
+  document.getElementById("thead").innerHTML=`<tr><th>${T.score}</th><th>${T.date}</th><th>${T.title}</th><th>${T.sec}</th><th>${T.src}</th></tr>`;
+  document.querySelectorAll(".stack td[data-l]").forEach(c=>c.removeAttribute("data-l"));
+  document.getElementById("q").placeholder=T.ph;
+  const so=document.getElementById("sort");so.options[0].text=T.bys;so.options[1].text=T.byd;
+  document.getElementById("nItems").textContent=D.length;
+  drawIdx();
+};
+const SUB_URL="https://nextloop.beehiiv.com/subscribe";
+document.querySelectorAll(".js-sub,#subMain").forEach(a=>{if(SUB_URL){a.href=SUB_URL;a.target="_blank";a.rel="noopener"}});
+if(SUB_URL)document.getElementById("subNote").hidden=true;
+const fab=document.getElementById("fab"),mast=document.querySelector(".mast"),endS=document.getElementById("subscribe");
+let pastTop=false,atEnd=false;const upd=()=>fab.classList.toggle("show",pastTop&&!atEnd);
+new IntersectionObserver(es=>{pastTop=!es[0].isIntersecting;upd()}).observe(mast);
+new IntersectionObserver(es=>{atEnd=es[0].isIntersecting;upd()}).observe(endS);
+const setL=v=>{L=v;try{localStorage.setItem("nl-lang",v)}catch(e){}render()};
+document.getElementById("lzh").addEventListener("click",()=>setL("zh"));
+document.getElementById("len").addEventListener("click",()=>setL("en"));
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b){f=b.dataset.k;drawIdx()}});
+document.getElementById("q").addEventListener("input",drawIdx);
+document.getElementById("sort").addEventListener("change",drawIdx);
+const navA=[...document.querySelectorAll(".nav a")];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){navA.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));const on=navA.find(a=>a.classList.contains("on"));if(on){const n=on.parentElement;n.scrollLeft=on.offsetLeft-(n.clientWidth-on.offsetWidth)/2}}},{rootMargin:"-70px 0px -70% 0px"});
+document.querySelectorAll("section.sec").forEach(s=>spy.observe(s));
+render();
+addEventListener("claude:export",e=>e.detail.setRows("#idx",D.map(x=>({"Score":x.sc,"Date":x.d,"标题":x.t,"Headline":x.te,"Section":SEC.en[x.s],"Source":x.se||x.src,"摘要":x.p,"Summary":x.pe,"Link":x.u}))));
+}
+</script>
+</body>
+</html>
